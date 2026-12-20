@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>그루마루 국어학원 | 공식 링크</title>
+  <meta name="description" content="모든 학업의 근본 국어, 그루마루 국어학원 — 홈페이지 · 블로그 · 카카오톡 채널 · 복습 앱" />
+  <!-- 카카오톡·문자로 링크를 보낼 때 보이는 미리보기 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="그루마루 국어학원" />
+  <meta property="og:title" content="그루마루 국어학원 | 공식 링크" />
+  <meta property="og:description" content="모든 학업의 근본 국어 — 홈페이지 · 블로그 · 카카오톡 채널" />
+  <meta property="og:url" content="https://grumaru.github.io/" />
+  <meta property="og:image" content="https://grumaru.github.io/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <!-- 홈 화면 앱(PWA) -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="icons/favicon-48.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <!-- 모바일 웹앱(PWA) 메타 태그 -->
+  <meta name="theme-color" content="#00897B" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="그루마루 국어" />
+  <!-- Pretendard 웹폰트 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // 그루마루 브랜드 컬러 토큰 설정
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              primary: '#00897B',
+              dark: '#00695C',
+              light: '#E0F2F1',
+              tint: '#F2FAF9',
+              green: '#5CA93B',
+              purple: '#6A2C70',
+              cyan: '#1DB9B3',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-[#F2FAF9] via-[#EAF7F5] to-[#E0F2F1] font-sans text-gray-800 antialiased selection:bg-[#00897B]/20 selection:text-[#00695C]">
+
+  <!-- 메인 모바일 퍼스트 컨테이너 (최대 너비 460px) -->
+  <div class="relative mx-auto flex min-h-screen w-full max-w-[460px] flex-col px-5 pb-10 pt-6">
+
+    <!-- 상단 유틸리티 바: 링크 복사 버튼 -->
+    <div class="flex justify-end">
+      <button
+        id="copy-link-btn"
+        type="button"
+        aria-label="현재 페이지 링크 복사"
+        class="inline-flex items-center gap-1.5 rounded-full border border-[#00897B]/20 bg-white/80 px-3.5 py-2 text-xs font-semibold text-[#00695C] shadow-sm backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow active:scale-95"
+      >
+        <!-- 공유/복사 아이콘 -->
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span>링크 복사</span>
+      </button>
+    </div>
+
+    <!-- 프로필 / 헤더 영역 -->
+    <header class="mt-3 flex flex-col items-center text-center">
+      <!-- 그루마루 기하학 나무 네트워크 SVG 엠블럼 -->
+      <div class="flex h-24 w-24 items-center justify-center rounded-3xl border border-[#00897B]/15 bg-white p-3 shadow-md shadow-[#00897B]/10">
+        <svg viewBox="0 0 120 120" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="그루마루 국어학원 로고">
+          <!-- 나무 줄기 -->
+          <path d="M52 106V76M68 106V82L78 72" stroke="#111827" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M44 106H52M68 106H76" stroke="#111827" stroke-width="4.5" stroke-linecap="round" />
+          <!-- 기하학 나뭇가지 네트워크 선 -->
+          <path d="M36 78L20 68L26 42L44 20L72 24L96 38L98 64L84 82L36 78Z" stroke="#111827" stroke-width="3.6" stroke-linejoin="round" />
+          <path d="M26 42L52 44L72 24M52 44L44 20M52 44L36 78M52 44L68 62L96 38M68 62L98 64M68 62L36 78M68 62L84 82M20 68L52 44" stroke="#111827" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- 컬러 노드 (초록, 보라, 청록) -->
+          <circle cx="26" cy="42" r="6.5" fill="#5CA93B" />
+          <circle cx="72" cy="24" r="6.5" fill="#5CA93B" />
+          <circle cx="36" cy="78" r="6.5" fill="#5CA93B" />
+          <circle cx="98" cy="64" r="5.5" fill="#5CA93B" />
+
+          <circle cx="52" cy="44" r="7.5" fill="#6A2C70" />
+          <circle cx="20" cy="68" r="6.5" fill="#6A2C70" />
+          <circle cx="84" cy="82" r="7" fill="#6A2C70" />
+          <circle cx="68" cy="62" r="5" fill="#6A2C70" />
+
+          <circle cx="96" cy="38" r="7.5" fill="#1DB9B3" />
+          <circle cx="26" cy="56" r="4.5" fill="#1DB9B3" />
+        </svg>
+      </div>
+
+      <!-- 학원명 -->
+      <h1 class="mt-4 text-2xl font-extrabold tracking-tight text-[#00695C]">
+        그루마루 국어학원
+      </h1>
+
+      <!-- 슬로건 -->
+      <p class="mt-1.5 max-w-[320px] break-keep text-sm font-medium leading-relaxed text-gray-600">
+        모든 학업의 근본 국어,<br />우리 아이들 모두가 마루 위에 올라서는 날까지
+      </p>
+
+      <!-- 커리큘럼 핵심 키워드 필 태그 -->
+      <div class="mt-3.5 inline-flex items-center rounded-full border border-[#00897B]/20 bg-white/85 px-4 py-1.5 text-xs font-semibold tracking-tight text-[#00695C] shadow-sm">
+        어휘 · 독서 · 문학 · 비문학 · 문해력 · 내신 · 수능
+      </div>
+    </header>
+
+    <!-- 링크 버튼 리스트 영역 (JS의 LINKS 배열로 자동 렌더링) -->
+    <main id="links-container" class="mt-7 flex flex-col gap-3.5" aria-label="그루마루 공식 링크 목록">
+      <!-- JavaScript에서 카드가 동적으로 생성됩니다 -->
+    </main>
+
+    <!-- 모바일 홈 화면 웹앱(PWA) 설치 카드 영역 -->
+    <section id="pwa-install-section" class="mt-5" aria-label="홈 화면에 앱으로 추가">
+      <!-- 일반 브라우저용 설치 버튼 카드 -->
+      <button
+        id="pwa-install-btn"
+        type="button"
+        class="group flex w-full items-center gap-3.5 rounded-2xl border border-[#00897B]/30 bg-gradient-to-r from-[#00897B] to-[#00695C] p-4 text-left text-white shadow-md shadow-[#00897B]/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#00897B]/30 active:scale-[0.985]"
+      >
+        <!-- 그루마루 앱 아이콘 미리보기 썸네일 -->
+        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm transition-transform duration-200 group-hover:scale-105">
+          <svg viewBox="0 0 120 120" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M52 106V76M68 106V82L78 72" stroke="#111827" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M44 106H52M68 106H76" stroke="#111827" stroke-width="5" stroke-linecap="round" />
+            <path d="M36 78L20 68L26 42L44 20L72 24L96 38L98 64L84 82L36 78Z" stroke="#111827" stroke-width="4" stroke-linejoin="round" />
+            <path d="M26 42L52 44L72 24M52 44L44 20M52 44L36 78M52 44L68 62L96 38M68 62L98 64M68 62L36 78M68 62L84 82M20 68L52 44" stroke="#111827" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="26" cy="42" r="7" fill="#5CA93B" />
+            <circle cx="72" cy="24" r="7" fill="#5CA93B" />
+            <circle cx="36" cy="78" r="7" fill="#5CA93B" />
+            <circle cx="98" cy="64" r="6" fill="#5CA93B" />
+            <circle cx="52" cy="44" r="8" fill="#6A2C70" />
+            <circle cx="20" cy="68" r="7" fill="#6A2C70" />
+            <circle cx="84" cy="82" r="7.5" fill="#6A2C70" />
+            <circle cx="68" cy="62" r="5.5" fill="#6A2C70" />
+            <circle cx="96" cy="38" r="8" fill="#1DB9B3" />
+            <circle cx="26" cy="56" r="5" fill="#1DB9B3" />
+          </svg>
+        </div>
+
+        <!-- 텍스트 안내 -->
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5">
+            <span class="text-[15px] font-bold tracking-tight">홈 화면에 앱으로 추가</span>
+            <span class="rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-bold text-white">APP</span>
+          </div>
+          <p class="mt-0.5 break-keep text-xs font-medium text-[#E0F2F1]">
+            바탕화면에 그루마루 앱 아이콘을 만들어 바로 접속하세요
+          </p>
+        </div>
+
+        <!-- 다운로드 아이콘 -->
+        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 transition-colors group-hover:bg-white/25">
+          <svg class="h-4 w-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </div>
+      </button>
+
+      <!-- 이미 앱(standalone) 모드로 실행 중일 때 표시되는 상태 뱃지 -->
+      <div
+        id="pwa-installed-badge"
+        class="hidden items-center justify-center gap-2 rounded-2xl border border-[#00897B]/25 bg-white/85 px-4 py-3 text-xs font-bold text-[#00695C] shadow-sm"
+      >
+        <span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#5CA93B] text-white">
+          <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </span>
+        <span>그루마루 앱 모드로 실행 중입니다</span>
+      </div>
+    </section>
+
+    <!-- 하단 푸터 영역 -->
+    <footer class="mt-auto pt-10 text-center">
+      <div class="border-t border-[#00897B]/15 pt-5">
+        <p class="break-keep text-xs font-semibold text-[#00695C]/90">
+          목동 · 대치 · 일산 교육의 메카 노하우 청라에 담다
+        </p>
+        <div class="mt-3 flex items-center justify-center gap-2">
+          <button
+            id="footer-copy-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 rounded-full border border-[#00897B]/20 bg-white/80 px-3.5 py-1.5 text-xs font-semibold text-[#00695C] shadow-sm transition-all hover:bg-white active:scale-95"
+          >
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            <span>공유하기 (링크 복사)</span>
+          </button>
+        </div>
+        <p class="mt-3 text-[11px] font-medium text-gray-500">
+          © 그루마루 국어학원
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 기기별 홈 화면 추가 안내 바텀시트 모달 -->
+  <div
+    id="install-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="install-modal-title"
+    class="fixed inset-0 z-50 hidden items-end justify-center bg-gray-900/50 backdrop-blur-xs transition-opacity duration-200 sm:items-center sm:p-4"
+  >
+    <div
+      id="install-modal-sheet"
+      class="w-full max-w-[440px] translate-y-4 rounded-t-3xl bg-white p-5 pb-7 shadow-2xl transition-transform duration-200 sm:rounded-3xl"
+    >
+      <!-- 모바일 바텀시트 핸들 -->
+      <div class="mx-auto mb-4 h-1.5 w-11 rounded-full bg-gray-200 sm:hidden"></div>
+
+      <!-- 모달 헤더 -->
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 id="install-modal-title" class="text-lg font-extrabold text-[#00695C]">
+            홈 화면에 앱으로 추가하기
+          </h2>
+          <p class="mt-0.5 text-xs font-medium text-gray-500">
+            사용 중인 기기에 맞는 방법을 선택해 주세요.
+          </p>
+        </div>
+        <button
+          id="close-modal-btn"
+          type="button"
+          aria-label="닫기"
+          class="flex h-8 w-8 items-center justify-center rounded-full bg-gray-100 text-gray-500 transition-colors hover:bg-gray-200 hover:text-gray-800"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- 기기별 탭 버튼 -->
+      <div class="mt-4 grid grid-cols-3 gap-1.5 rounded-xl bg-[#F2FAF9] p-1">
+        <button
+          type="button"
+          data-tab="ios"
+          class="install-tab rounded-lg py-2 text-xs font-bold transition-all"
+        >
+          아이폰 Safari
+        </button>
+        <button
+          type="button"
+          data-tab="android"
+          class="install-tab rounded-lg py-2 text-xs font-bold transition-all"
+        >
+          안드로이드
+        </button>
+        <button
+          type="button"
+          data-tab="inapp"
+          class="install-tab rounded-lg py-2 text-xs font-bold transition-all"
+        >
+          카톡·네이버
+        </button>
+      </div>
+
+      <!-- 탭별 단계 안내 콘텐츠 -->
+      <div class="mt-4 rounded-2xl border border-[#00897B]/15 bg-[#F9FDFC] p-4">
+        <!-- 아이폰 Safari 안내 -->
+        <div id="tab-panel-ios" class="install-panel space-y-3 text-xs leading-relaxed text-gray-700">
+          <div class="flex items-start gap-3">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#00897B] text-[11px] font-bold text-white">1</span>
+            <p class="pt-0.5">화면 하단 중앙의 <strong class="text-gray-900">공유 버튼</strong> <span class="inline-flex align-middle rounded bg-white px-1.5 py-0.5 border border-gray-200 text-[#00695C]">↑</span> 을 탭하세요.</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#00897B] text-[11px] font-bold text-white">2</span>
+            <p class="pt-0.5">메뉴를 아래로 내려 <strong class="text-gray-900">홈 화면에 추가</strong> <span class="inline-flex align-middle rounded bg-white px-1.5 py-0.5 border border-gray-200 text-[#00695C]">＋</span> 를 선택하세요.</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#00897B] text-[11px] font-bold text-white">3</span>
+            <p class="pt-0.5">오른쪽 상단의 <strong class="text-gray-900">추가</strong> 버튼을 누르면 바탕화면에 그루마루 아이콘이 생성됩니다.</p>
+          </div>
+        </div>
+
+        <!-- 안드로이드 Chrome / 삼성인터넷 안내 -->
+        <div id="tab-panel-android" class="install-panel hidden space-y-3 text-xs leading-relaxed text-gray-700">
+          <div class="flex items-start gap-3">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#00897B] text-[11px] font-bold text-white">1</span>
+            <p class="pt-0.5">브라우저 오른쪽 상단의 <strong class="text-gray-900">메뉴 버튼 (⋮)</strong>을 탭하세요.</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#00897B] text-[11px] font-bold text-white">2</span>
+            <p class="pt-0.5"><strong class="text-gray-900">홈 화면에 추가</strong> 또는 <strong class="text-gray-900">앱 설치</strong>를 선택하세요.</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#00897B] text-[11px] font-bold text-white">3</span>
+            <p class="pt-0.5">팝업에서 <strong class="text-gray-900">추가 / 설치</strong>를 누르면 바탕화면에 바로 생성됩니다.</p>
+          </div>
+        </div>
+
+        <!-- 카카오톡 / 네이버 인앱 브라우저 안내 -->
+        <div id="tab-panel-inapp" class="install-panel hidden space-y-3 text-xs leading-relaxed text-gray-700">
+          <div class="flex items-start gap-3">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#00897B] text-[11px] font-bold text-white">1</span>
+            <p class="pt-0.5">카카오톡·네이버 앱 내에서는 바로 설치가 제한됩니다. 오른쪽 하단/상단의 <strong class="text-gray-900">메뉴 (⋮ 또는 공유)</strong>를 탭하세요.</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#00897B] text-[11px] font-bold text-white">2</span>
+            <p class="pt-0.5"><strong class="text-gray-900">다른 브라우저로 열기</strong> (Safari / Chrome)를 선택해 주세요.</p>
+          </div>
+          <button id="open-external-btn" type="button" class="hidden w-full rounded-xl border border-[#00897B]/30 bg-white py-2.5 text-xs font-bold text-[#00695C] shadow-sm active:scale-[0.99]">
+            카카오톡 밖 브라우저로 바로 열기 ➔
+          </button>
+          <div class="flex items-start gap-3">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#00897B] text-[11px] font-bold text-white">3</span>
+            <p class="pt-0.5">열린 브라우저에서 <strong class="text-gray-900">홈 화면에 앱으로 추가</strong> 버튼을 다시 눌러 주세요.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 확인 버튼 -->
+      <button
+        id="confirm-modal-btn"
+        type="button"
+        class="mt-4 w-full rounded-xl bg-[#00897B] py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#00695C] active:scale-[0.99]"
+      >
+        확인했어요
+      </button>
+    </div>
+  </div>
+
+  <!-- 하단 토스트 알림 메시지 -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-full bg-gray-900/90 px-5 py-2.5 text-xs font-semibold text-white opacity-0 shadow-lg backdrop-blur-sm transition-all duration-300"
+  >
+    메시지
+  </div>
+
+  <script>
+    /**
+     * =========================================================
+     * 그루마루 링크트리 설정 목록 (LINKS)
+     * 앞으로 새로운 링크를 추가하거나 오픈채팅 URL을 연결할 때
+     * 이 배열만 수정하시면 화면에 자동으로 반영됩니다.
+     * =========================================================
+     */
+    const LINKS = [
+      {
+        id: 'homepage',
+        title: '그루마루 홈페이지',
+        subtitle: '학원 소개 · 커리큘럼 · 공지사항',
+        url: 'http://grumaru.smartara.co.kr/',
+        iconType: 'homepage',
+        featured: true, // 상단 대표 링크 강조 스타일
+        badge: '공식',
+      },
+      {
+        id: 'blog',
+        title: '그루마루 네이버 블로그',
+        subtitle: '수업 이야기 · 국어 학습 자료',
+        url: 'https://blog.naver.com/grumaru',
+        iconType: 'blog',
+        featured: false,
+        badge: '',
+      },
+      {
+        id: 'kakao',
+        title: '그루마루 카카오톡 채널',
+        subtitle: '채널 추가 · 1:1 상담 및 수강 문의',
+        url: 'https://pf.kakao.com/_HXtxmX',
+        iconType: 'kakao',
+        featured: false,
+        badge: '',
+      },
+      {
+        id: 'review',
+        title: '복습 · 오답 클리닉 앱',
+        subtitle: '수업 복습 · 오답노트 · 클리닉 다시 풀기',
+        url: 'https://grumaru.github.io/review/',
+        iconType: 'review',
+        featured: false,
+        badge: '재원생',
+      }
+    ];
+
+    /**
+     * 아이콘 타입별 배지 스타일 및 인라인 SVG 반환 함수
+     */
+    function getIconMarkup(type) {
+      switch (type) {
+        case 'homepage':
+          return {
+            wrapperClass: 'bg-gradient-to-br from-[#00897B] to-[#00695C] text-white shadow-sm shadow-[#00897B]/25',
+            svg: `
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10.5L12 3l9 7.5"></path>
+                <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+              </svg>
+            `
+          };
+        case 'blog':
+          return {
+            wrapperClass: 'bg-[#03C75A] text-white shadow-sm shadow-[#03C75A]/25',
+            svg: `
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                <line x1="8.5" y1="7.5" x2="15.5" y2="7.5"></line>
+                <line x1="8.5" y1="11.5" x2="13.5" y2="11.5"></line>
+              </svg>
+            `
+          };
+        case 'kakao':
+          return {
+            wrapperClass: 'bg-[#FEE500] text-[#3C1E1E] shadow-sm shadow-[#FEE500]/40',
+            svg: `
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.85 5.31 4.63 6.72-.15.56-.97 3.61-1.01 3.84 0 0-.02.17.09.23.11.07.24.02.24.02.32-.04 3.7-2.42 4.28-2.83.57.08 1.16.12 1.77.12 5.52 0 10-3.58 10-8s-4.48-8-10-8z"></path>
+              </svg>
+            `
+          };
+        case 'review':
+          return {
+            wrapperClass: 'bg-gradient-to-br from-[#5CA93B] to-[#3F8A2A] text-white shadow-sm shadow-[#5CA93B]/25',
+            svg: `
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"></path>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+              </svg>
+            `
+          };
+        default:
+          return {
+            wrapperClass: 'bg-[#E0F2F1] text-[#00695C]',
+            svg: `
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+              </svg>
+            `
+          };
+      }
+    }
+
+    /**
+     * 토스트 메시지 표시 함수
+     */
+    let toastTimer = null;
+    function showToast(message) {
+      const toastEl = document.getElementById('toast');
+      if (!toastEl) return;
+
+      toastEl.textContent = message;
+      toastEl.classList.remove('opacity-0', 'translate-y-4');
+      toastEl.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('opacity-100', 'translate-y-0');
+        toastEl.classList.add('opacity-0', 'translate-y-4');
+      }, 2400);
+    }
+
+    /**
+     * 링크 카드 렌더링 함수
+     */
+    function renderLinks() {
+      const container = document.getElementById('links-container');
+      if (!container) return;
+
+      container.innerHTML = '';
+
+      LINKS.forEach((item) => {
+        const isPending = !item.url || item.url.trim() === '';
+        const icon = getIconMarkup(item.iconType);
+
+        const linkEl = document.createElement('a');
+        linkEl.href = isPending ? '#pending' : item.url;
+
+        if (!isPending) {
+          linkEl.target = '_blank';
+          linkEl.rel = 'noopener noreferrer';
+        } else {
+          // URL이 비어있을 경우 이동을 막고 안내 토스트 표시
+          linkEl.addEventListener('click', (e) => {
+            e.preventDefault();
+            showToast(item.emptyMessage || '링크가 아직 연결되지 않았습니다.');
+          });
+        }
+
+        // 대표 링크(featured)는 은은한 브랜드 테두리와 그림자로 강조
+        const cardStyle = item.featured
+          ? 'border-[#00897B]/35 bg-white shadow-md shadow-[#00897B]/10 ring-1 ring-[#00897B]/10'
+          : 'border-white/80 bg-white/95 shadow-sm shadow-gray-900/5';
+
+        linkEl.className = `group relative flex items-center gap-3.5 rounded-2xl border p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#00897B]/40 hover:shadow-lg hover:shadow-[#00897B]/12 active:scale-[0.985] ${cardStyle}`;
+
+        // 우측 배지 또는 화살표 구성
+        const badgeHtml = item.badge
+          ? `<span class="shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+              isPending
+                ? 'bg-amber-50 text-amber-700 border border-amber-200/80'
+                : 'bg-[#E0F2F1] text-[#00695C]'
+            }">${item.badge}</span>`
+          : '';
+
+        linkEl.innerHTML = `
+          <!-- 좌측 아이콘 배지 -->
+          <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105 ${icon.wrapperClass}">
+            ${icon.svg}
+          </div>
+
+          <!-- 중앙 텍스트 영역 -->
+          <div class="min-w-0 flex-1 text-left">
+            <div class="flex items-center gap-2">
+              <span class="truncate text-[15px] font-bold text-gray-900 group-hover:text-[#00695C] transition-colors">
+                ${item.title}
+              </span>
+              ${badgeHtml}
+            </div>
+            <p class="mt-0.5 truncate text-xs font-medium text-gray-500">
+              ${item.subtitle}
+            </p>
+          </div>
+
+          <!-- 우측 이동 화살표 -->
+          <div class="shrink-0 text-gray-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#00897B]">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </div>
+        `;
+
+        container.appendChild(linkEl);
+      });
+    }
+
+    /**
+     * 현재 페이지 링크 복사 기능 (iFrame 호환 execCommand 방식 사용)
+     */
+    function copyCurrentUrl() {
+      const currentUrl = window.location.href.split('#')[0];
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(currentUrl)
+          .then(() => showToast('페이지 링크가 복사되었습니다.'))
+          .catch(() => copyFallback(currentUrl));
+        return;
+      }
+      copyFallback(currentUrl);
+    }
+
+    function copyFallback(currentUrl) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = currentUrl;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        tempInput.setSelectionRange(0, 99999);
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast('페이지 링크가 복사되었습니다.');
+      } catch (err) {
+        showToast('링크 복사에 실패했습니다.');
+      }
+    }
+
+    function setupCopyButton() {
+      const copyBtn = document.getElementById('copy-link-btn');
+      const footerCopyBtn = document.getElementById('footer-copy-btn');
+      if (copyBtn) copyBtn.addEventListener('click', copyCurrentUrl);
+      if (footerCopyBtn) footerCopyBtn.addEventListener('click', copyCurrentUrl);
+    }
+
+    /**
+     * =========================================================
+     * 기기/브라우저별 스마트 PWA 설치 및 안내 모달 제어
+     * =========================================================
+     */
+    let deferredPrompt = null;
+
+    function detectDefaultTab() {
+      const ua = navigator.userAgent || '';
+      if (/KAKAOTALK|NAVER/i.test(ua)) return 'inapp';
+      if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+      return 'android';
+    }
+
+    function setActiveTab(tabName) {
+      const tabs = document.querySelectorAll('.install-tab');
+      const panels = document.querySelectorAll('.install-panel');
+
+      tabs.forEach((btn) => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.className = `install-tab rounded-lg py-2 text-xs font-bold transition-all ${
+          isActive
+            ? 'bg-white text-[#00695C] shadow-sm'
+            : 'text-gray-500 hover:text-gray-800'
+        }`;
+      });
+
+      panels.forEach((panel) => {
+        if (panel.id === `tab-panel-${tabName}`) {
+          panel.classList.remove('hidden');
+        } else {
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    function openInstallModal() {
+      const modal = document.getElementById('install-modal');
+      const sheet = document.getElementById('install-modal-sheet');
+      if (!modal || !sheet) return;
+
+      setActiveTab(detectDefaultTab());
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      requestAnimationFrame(() => {
+        sheet.classList.remove('translate-y-4');
+        sheet.classList.add('translate-y-0');
+      });
+    }
+
+    function closeInstallModal() {
+      const modal = document.getElementById('install-modal');
+      const sheet = document.getElementById('install-modal-sheet');
+      if (!modal || !sheet) return;
+
+      sheet.classList.remove('translate-y-0');
+      sheet.classList.add('translate-y-4');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }, 150);
+    }
+
+    // 카카오톡 인앱 브라우저면 외부 브라우저로 여는 버튼을 보여 줍니다.
+    function setupOpenExternal() {
+      const btn = document.getElementById('open-external-btn');
+      if (!btn || !/KAKAOTALK/i.test(navigator.userAgent || '')) return;
+      btn.classList.remove('hidden');
+      btn.addEventListener('click', () => {
+        location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href.split('#')[0]);
+      });
+    }
+
+    function setupPwaInstall() {
+      const installBtn = document.getElementById('pwa-install-btn');
+      const installedBadge = document.getElementById('pwa-installed-badge');
+      const closeBtn = document.getElementById('close-modal-btn');
+      const confirmBtn = document.getElementById('confirm-modal-btn');
+      const modal = document.getElementById('install-modal');
+
+      // 이미 standalone(앱) 모드로 실행 중인지 확인
+      const isStandalone =
+        window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true;
+
+      if (isStandalone && installBtn && installedBadge) {
+        installBtn.classList.add('hidden');
+        installedBadge.classList.remove('hidden');
+        installedBadge.classList.add('flex');
+      }
+
+      // 안드로이드 Chrome/Samsung Internet 등의 설치 프롬프트 이벤트 캡처
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+      });
+
+      // 앱 설치 완료 감지
+      window.addEventListener('appinstalled', () => {
+        deferredPrompt = null;
+        if (installBtn && installedBadge) {
+          installBtn.classList.add('hidden');
+          installedBadge.classList.remove('hidden');
+          installedBadge.classList.add('flex');
+        }
+        showToast('그루마루 앱이 홈 화면에 추가되었습니다.');
+      });
+
+      // 설치 버튼 클릭 동작
+      if (installBtn) {
+        installBtn.addEventListener('click', async () => {
+          if (deferredPrompt) {
+            try {
+              deferredPrompt.prompt();
+              const { outcome } = await deferredPrompt.userChoice;
+              deferredPrompt = null;
+              if (outcome === 'accepted') {
+                showToast('홈 화면에 앱을 설치하고 있습니다.');
+              }
+            } catch (err) {
+              openInstallModal();
+            }
+          } else {
+            openInstallModal();
+          }
+        });
+      }
+
+      // 모달 탭 전환 및 닫기 이벤트
+      document.querySelectorAll('.install-tab').forEach((btn) => {
+        btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
+      });
+      if (closeBtn) closeBtn.addEventListener('click', closeInstallModal);
+      if (confirmBtn) confirmBtn.addEventListener('click', closeInstallModal);
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeInstallModal();
+        });
+      }
+    }
+
+    // 초기화 실행
+    document.addEventListener('DOMContentLoaded', () => {
+      renderLinks();
+      setupCopyButton();
+      setupPwaInstall();
+      setupOpenExternal();
+    });
+  </script>
+</body>
+</html>
